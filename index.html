@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elysium Fitness | Premium Gym</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #c19a6b;
+            --secondary: #1a1a1a;
+            --accent: #2c5530;
+            --light: #f8f5f0;
+            --gray: #8a8a8a;
+            --transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--light);
+            color: var(--secondary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 3.2rem;
+            color: var(--secondary);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 20px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 36px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Scroll to Top Button */
+        .scroll-top {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .scroll-top.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .scroll-top:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 40px;
+            left: 40px;
+            width: 60px;
+            height: 60px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128c7e;
+            transform: translateY(-5px);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 25px 0;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            padding: 5px 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--secondary);
+            cursor: pointer;
+        }
+
+        /* Hero Carousel - FIXED */
+        .hero {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+        .carousel-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            /* FIX: Allow clicks to pass through to buttons */
+            pointer-events: none;
+        }
+
+        .carousel-track {
+            display: flex;
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .carousel-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 26, 26, 0.4);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            /* FIX: Enable clicks on buttons */
+            pointer-events: auto;
+        }
+
+        .hero-text {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease forwards 0.5s;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease forwards 0.8s;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .carousel-controls {
+            position: absolute;
+            bottom: 40px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            z-index: 10;
+        }
+
+        .carousel-prev,
+        .carousel-next {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.2rem;
+            backdrop-filter: blur(10px);
+            /* FIX: Ensure navigation buttons are clickable */
+            pointer-events: auto;
+        }
+
+        .carousel-prev:hover,
+        .carousel-next:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .carousel-dots {
+            display: flex;
+            gap: 15px;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: var(--transition);
+            /* FIX: Ensure dots are clickable */
+            pointer-events: auto;
+        }
+
+        .carousel-dot.active {
+            background: var(--primary);
+            transform: scale(1.3);
+        }
+
+        /* About */
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .about p {
+            color: var(--gray);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        /* Services Carousel */
+        .services {
+            background: #f8f5f0;
+        }
+
+        .services-carousel {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            height: 500px;
+        }
+
+        .services-track {
+            display: flex;
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .service-slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .service-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 60px;
+            color: white;
+            background: linear-gradient(to top, rgba(26, 26, 26, 0.9), transparent);
+            pointer-events: auto;
+        }
+
+        .service-content h3 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .service-content p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+            max-width: 600px;
+        }
+
+        .services-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .services-prev,
+        .services-next {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.2rem;
+            pointer-events: auto;
+        }
+
+        .services-prev:hover,
+        .services-next:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .services-dots {
+            display: flex;
+            gap: 15px;
+        }
+
+        .services-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+            transition: var(--transition);
+            pointer-events: auto;
+        }
+
+        .services-dot.active {
+            background: var(--primary);
+            transform: scale(1.3);
+        }
+
+        /* Facilities Carousel */
+        .facilities {
+            background: white;
+        }
+
+        .facilities-carousel {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            height: 500px;
+        }
+
+        .facilities-track {
+            display: flex;
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .facility-slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .facility-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 60px;
+            color: white;
+            background: linear-gradient(to top, rgba(26, 26, 26, 0.9), transparent);
+            pointer-events: auto;
+        }
+
+        .facility-content h3 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .facility-content p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+            max-width: 600px;
+        }
+
+        .facilities-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .facilities-prev,
+        .facilities-next {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.2rem;
+            pointer-events: auto;
+        }
+
+        .facilities-prev:hover,
+        .facilities-next:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .facilities-dots {
+            display: flex;
+            gap: 15px;
+        }
+
+        .facilities-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+            transition: var(--transition);
+            pointer-events: auto;
+        }
+
+        .facilities-dot.active {
+            background: var(--primary);
+            transform: scale(1.3);
+        }
+
+        /* Membership Carousel */
+        .membership {
+            background: #f8f5f0;
+        }
+
+        .membership-carousel-container {
+            position: relative;
+            overflow: hidden;
+            padding: 20px 0 60px;
+        }
+
+        .membership-track {
+            display: flex;
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .membership-slide {
+            min-width: 33.333%;
+            padding: 20px;
+            box-sizing: border-box;
+            flex-shrink: 0;
+        }
+
+        .membership-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 100%;
+            transition: var(--transition);
+            position: relative;
+            pointer-events: auto;
+        }
+
+        .membership-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .membership-card.popular {
+            border: 3px solid var(--primary);
+            position: relative;
+        }
+
+        .membership-card.popular::before {
+            content: 'POPULAR';
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background: var(--primary);
+            color: white;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            z-index: 2;
+        }
+
+        .membership-header {
+            padding: 40px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--secondary), #2a2a2a);
+            color: white;
+        }
+
+        .membership-name {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .membership-price {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .membership-price span {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            display: block;
+            margin-top: 5px;
+        }
+
+        .membership-features {
+            padding: 40px;
+        }
+
+        .membership-features ul {
+            list-style: none;
+        }
+
+        .membership-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            color: var(--gray);
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .membership-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .membership-button {
+            padding: 0 40px 40px;
+        }
+
+        .membership-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .membership-prev,
+        .membership-next {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.2rem;
+            pointer-events: auto;
+        }
+
+        .membership-prev:hover,
+        .membership-next:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .membership-dots {
+            display: flex;
+            gap: 15px;
+        }
+
+        .membership-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+            transition: var(--transition);
+            pointer-events: auto;
+        }
+
+        .membership-dot.active {
+            background: var(--primary);
+            transform: scale(1.3);
+        }
+
+        /* Trainers */
+        .trainers {
+            background: white;
+        }
+
+        .trainers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .trainer-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .trainer-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .trainer-image {
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .trainer-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .trainer-card:hover .trainer-image img {
+            transform: scale(1.1);
+        }
+
+        .trainer-info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .trainer-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            color: var(--secondary);
+        }
+
+        .trainer-info p {
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .trainer-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .trainer-social a {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #f0f0f0;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .trainer-social a:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Contact */
+        .contact {
+            background: #1a1a1a;
+            color: white;
+            position: relative;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .contact-info h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .contact-info p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(193, 154, 107, 0.2);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .info-content h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: white;
+        }
+
+        .info-content p {
+            margin-bottom: 0;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .contact-form-container {
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            color: var(--secondary);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        textarea.form-control {
+            height: 150px;
+            resize: none;
+        }
+
+        /* Footer */
+        footer {
+            background: #111;
+            color: white;
+            padding: 80px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo span {
+            color: var(--primary);
+        }
+
+        .footer-desc {
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 30px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+        }
+
+        .footer-links h4 {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            color: white;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .newsletter-form {
+            position: relative;
+        }
+
+        .newsletter-form input {
+            width: 100%;
+            padding: 15px;
+            padding-right: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .newsletter-form button {
+            position: absolute;
+            top: 0;
+            right: 0;
+            height: 100%;
+            width: 50px;
+            background: var(--primary);
+            border: none;
+            color: white;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .newsletter-form button:hover {
+            background: var(--accent);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.9rem;
+        }
+
+        /* Success Popup */
+        .success-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .success-popup.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #e8f5e9;
+            color: #2e7d32;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin: 0 auto 20px;
+        }
+
+        .success-popup h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        .success-popup p {
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1999;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            backdrop-filter: blur(5px);
+        }
+
+        .popup-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+
+            .membership-slide {
+                min-width: 100%;
+            }
+        }
+
+        /* Success Popup Styles */
+        .success-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 10000;
+            width: 90%;
+            max-width: 400px;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .success-popup.active {
+            opacity: 1 !important;
+            visibility: visible !important;
+            transform: translate(-50%, -50%) scale(1);
+            display: block !important;
+        }
+
+        .success-icon {
+            font-size: 60px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .success-popup h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        .success-popup p {
+            color: var(--gray);
+            margin-bottom: 25px;
+        }
+
+        #scheduleTour:disabled {
+            opacity: 0.65;
+            cursor: wait;
+            transform: none;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <a href="#" class="logo">Elysium<span>Fit</span></a>
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#facilities">Facilities</a>
+                <a href="#membership">Membership</a>
+                <a href="#trainers">Trainers</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="carousel-container">
+            <div class="carousel-track" id="heroTrack">
+                <div class="carousel-slide"
+                    style="background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+                </div>
+                <div class="carousel-slide"
+                    style="background-image: url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+                </div>
+                <div class="carousel-slide"
+                    style="background-image: url('https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+                </div>
+            </div>
+        </div>
+
+        <div class="container hero-content" id="heroTouchArea">
+            <div class="hero-text">
+                <h1>Elevate Your Fitness Journey</h1>
+                <p>Experience premium training, state-of-the-art facilities, and a community dedicated to your success.
+                </p>
+                <div class="hero-btns">
+                    <a href="#membership" class="btn">View Memberships</a>
+                    <a href="#contact" class="btn btn-outline" style="color: white; border-color: white;">Book a
+                        Tour</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="carousel-controls">
+            <div class="carousel-prev" id="heroPrev"><i class="fas fa-chevron-left"></i></div>
+            <div class="carousel-dots">
+                <div class="carousel-dot active"></div>
+                <div class="carousel-dot"></div>
+                <div class="carousel-dot"></div>
+            </div>
+            <div class="carousel-next" id="heroNext"><i class="fas fa-chevron-right"></i></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about">
+        <div class="container about-content">
+            <div class="section-title">
+                <h2>Redefining Fitness</h2>
+            </div>
+            <p>At ElysiumFit, we believe that fitness is not just about physical strength, but about mental resilience
+                and holistic well-being. Our premium facility offers an sanctuary where you can push your limits and
+                discover your true potential.</p>
+            <p>Founded in 2023, we've quickly become the city's premier destination for those who demand excellence in
+                their fitness journey. With world-class trainers, cutting-edge equipment, and luxury amenities, we
+                provide an environment that inspires greatness.</p>
+            <a href="#contact" class="btn">Learn More</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+            </div>
+
+            <div class="services-carousel" id="servicesTouchArea">
+                <div class="services-track" id="servicesTrack">
+                    <!-- Service 1 -->
+                    <div class="service-slide"
+                        style="background-image: url('https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+                        <div class="service-content">
+                            <h3>Personal Training</h3>
+                            <p>One-on-one coaching tailored to your specific goals, body type, and lifestyle. Our expert
+                                trainers will guide you every step of the way.</p>
+                            <a href="#contact" class="btn">Get Started</a>
+                        </div>
+                    </div>
+                    <!-- Service 2 -->
+                    <div class="service-slide"
+                        style="background-image: url('https://images.unsplash.com/photo-1518611012118-696072aa579a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+                        <div class="service-content">
+                            <h3>Group Classes</h3>
+                            <p>From high-intensity interval training to calming yoga sessions, our diverse class
+                                schedule has something for everyone.</p>
+                            <a href="#contact" class="btn">View Schedule</a>
+                        </div>
+                    </div>
+                    <!-- Service 3 -->
+                    <div class="service-slide"
+                        style="background-image: url('https://images.unsplash.com/photo-1593079831268-3381b0db4a77?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+                        <div class="service-content">
+                            <h3>Nutrition Coaching</h3>
+                            <p>Fuel your body right with personalized nutrition plans designed by our certified
+                                nutritionists to maximize your results.</p>
+                            <a href="#contact" class="btn">Consult Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="services-controls">
+                <div class="services-prev" id="servicesPrev"><i class="fas fa-chevron-left"></i></div>
+                <div class="services-dots">
+                    <div class="services-dot active"></div>
+                    <div class="services-dot"></div>
+                    <div class="services-dot"></div>
+                </div>
+                <div class="services-next" id="servicesNext"><i class="fas fa-chevron-right"></i></div>
+            </div>
+        </div>
+    </section>
+    <!-- Facilities Section -->
+    <section id="facilities" class="section facilities">
+        <div class="container">
+            <div class="section-title">
+                <h2>World-Class Facilities</h2>
+            </div>
+
+            <div class="facilities-carousel" id="facilitiesTouchArea">
+                <div class="facilities-track" id="facilitiesTrack">
+                    <!-- Facility 1 -->
+                    <div class="facility-slide"
+                        style="background-image: url('https://images.unsplash.com/photo-1571902943202-507ec2618e8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+                        <div class="facility-content">
+                            <h3>Modern Gym Floor</h3>
+                            <p>Equipped with the latest Technogym and Rogue Fitness equipment, our spacious gym floor is
+                                designed for optimal performance.</p>
+                            <a href="#contact" class="btn">Take a Tour</a>
+                        </div>
+                    </div>
+                    <!-- Facility 2 -->
+                    <div class="facility-slide" style="background-image: url('images/recovery_zone_sauna.jpg');">
+                        <div class="facility-content">
+                            <h3>Recovery Zone</h3>
+                            <p>Recover faster with our cryotherapy chambers, infrared saunas, and hydrotherapy pools.
+                            </p>
+                            <a href="#contact" class="btn">Learn More</a>
+                        </div>
+                    </div>
+                    <!-- Facility 3 -->
+                    <div class="facility-slide"
+                        style="background-image: url('https://images.unsplash.com/photo-1570829460005-c840387bb1ca?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+                        <div class="facility-content">
+                            <h3>Luxury Locker Rooms</h3>
+                            <p>Experience hotel-style amenities with private showers, towel service, and premium
+                                grooming
+                                products.</p>
+                            <a href="#contact" class="btn">See Amenities</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="facilities-controls">
+                <div class="facilities-prev" id="facilitiesPrev"><i class="fas fa-chevron-left"></i></div>
+                <div class="facilities-dots">
+                    <div class="facilities-dot active"></div>
+                    <div class="facilities-dot"></div>
+                    <div class="facilities-dot"></div>
+                </div>
+                <div class="facilities-next" id="facilitiesNext"><i class="fas fa-chevron-right"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Membership Section -->
+    <section id="membership" class="section membership">
+        <div class="container">
+            <div class="section-title">
+                <h2>Membership Plans</h2>
+            </div>
+
+            <div class="membership-carousel-container" id="membershipTouchArea">
+                <div class="membership-track" id="membershipTrack">
+                    <!-- Plan 1 -->
+                    <div class="membership-slide">
+                        <div class="membership-card">
+                            <div class="membership-header">
+                                <h3 class="membership-name">Essential</h3>
+                                <div class="membership-price">$120<span>/month</span></div>
+                            </div>
+                            <div class="membership-features">
+                                <ul>
+                                    <li>Full Gym Access</li>
+                                    <li>Locker Room Access</li>
+                                    <li>1 Complimentary PT Session</li>
+                                    <li>Free WiFi</li>
+                                </ul>
+                            </div>
+                            <div class="membership-button">
+                                <a href="#contact" class="btn btn-outline"
+                                    style="width: 100%; text-align: center;">Choose
+                                    Plan</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Plan 2 -->
+                    <div class="membership-slide">
+                        <div class="membership-card popular">
+                            <div class="membership-header">
+                                <h3 class="membership-name">Premium</h3>
+                                <div class="membership-price">$180<span>/month</span></div>
+                            </div>
+                            <div class="membership-features">
+                                <ul>
+                                    <li>All Essential Features</li>
+                                    <li>Unlimited Group Classes</li>
+                                    <li>Sauna & Steam Room</li>
+                                    <li>Towel Service</li>
+                                    <li>Guest Passes (2/month)</li>
+                                </ul>
+                            </div>
+                            <div class="membership-button">
+                                <a href="#contact" class="btn" style="width: 100%; text-align: center;">Choose Plan</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Plan 3 -->
+                    <div class="membership-slide">
+                        <div class="membership-card">
+                            <div class="membership-header">
+                                <h3 class="membership-name">Elite</h3>
+                                <div class="membership-price">$250<span>/month</span></div>
+                            </div>
+                            <div class="membership-features">
+                                <ul>
+                                    <li>All Premium Features</li>
+                                    <li>Priority Booking</li>
+                                    <li>Personal Locker</li>
+                                    <li>Laundry Service</li>
+                                    <li>Nutrition Consultation</li>
+                                    <li>Recovery Zone Access</li>
+                                </ul>
+                            </div>
+                            <div class="membership-button">
+                                <a href="#contact" class="btn btn-outline"
+                                    style="width: 100%; text-align: center;">Choose
+                                    Plan</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="membership-controls">
+                <div class="membership-prev" id="membershipPrev"><i class="fas fa-chevron-left"></i></div>
+                <div class="membership-dots">
+                    <div class="membership-dot active"></div>
+                    <div class="membership-dot"></div>
+                    <div class="membership-dot"></div>
+                </div>
+                <div class="membership-next" id="membershipNext"><i class="fas fa-chevron-right"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trainers Section -->
+    <section id="trainers" class="section trainers">
+        <div class="container">
+            <div class="section-title">
+                <h2>Expert Trainers</h2>
+            </div>
+            <div class="trainers-grid">
+                <!-- Trainer 1 -->
+                <div class="trainer-card">
+                    <div class="trainer-image">
+                        <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Trainer">
+                    </div>
+                    <div class="trainer-info">
+                        <h3>Alex Morgan</h3>
+                        <p>Strength & Conditioning</p>
+                        <div class="trainer-social">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Trainer 2 -->
+                <div class="trainer-card">
+                    <div class="trainer-image">
+                        <img src="https://images.unsplash.com/photo-1548690312-e3b507d8c110?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Trainer">
+                    </div>
+                    <div class="trainer-info">
+                        <h3>Sarah Jenkins</h3>
+                        <p>Yoga & Mobility</p>
+                        <div class="trainer-social">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Trainer 3 -->
+                <div class="trainer-card">
+                    <div class="trainer-image">
+                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Trainer">
+                    </div>
+                    <div class="trainer-info">
+                        <h3>Marcus Johnson</h3>
+                        <p>HIIT Specialist</p>
+                        <div class="trainer-social">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact">
+        <div class="container contact-container">
+            <div class="contact-info">
+                <h2>Start Your Journey</h2>
+                <p>Ready to transform your life? Visit us today or schedule a tour to experience ElysiumFit firsthand.
+                </p>
+
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="info-content">
+                        <h4>Location</h4>
+                        <p>123 Fitness Blvd, Metro City, NY 10001</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="info-content">
+                        <h4>Phone</h4>
+                        <p>+1 (555) 123-4567</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="info-content">
+                        <h4>Email</h4>
+                        <p>info@elysiumfit.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form-container">
+                <form id="contactFormElement">
+                    <div class="form-group">
+                        <input type="text" id="name" class="form-control" placeholder="Your Name" maxlength="120" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" class="form-control" placeholder="Your Email" maxlength="254" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="phone" class="form-control" placeholder="Your Phone" maxlength="30" required>
+                    </div>
+                    <div class="form-group">
+                        <select id="membershipType" class="form-control" required>
+                            <option value="" disabled selected>Interested Membership</option>
+                            <option value="essential">Essential</option>
+                            <option value="premium">Premium</option>
+                            <option value="elite">Elite</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" class="form-control" placeholder="Message (Optional)" maxlength="2000"></textarea>
+                    </div>
+                    <button type="submit" id="scheduleTour" class="btn" style="width: 100%;">Schedule Tour</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#" class="footer-logo">Elysium<span>Fit</span></a>
+                    <p class="footer-desc">Premium fitness facility dedicated to your holistic well-being and physical
+                        excellence.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#membership">Membership</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Member Portal</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Newsletter</h4>
+                    <p style="color: rgba(255,255,255,0.6); margin-bottom: 15px;">Subscribe for tips and updates.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your Email" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2023 Elysium Fitness. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/9171246567?text=Hi%20ElysiumFit,%20I'm%20interested%20in%20your%20services"
+        class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scroll Top -->
+    <div class="scroll-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Success Popup -->
+    <div class="popup-overlay" id="popupOverlay"></div>
+    <div class="success-popup" id="successPopup">
+        <div class="success-icon">
+            <i class="fas fa-check"></i>
+        </div>
+        <h3>Enquiry Received</h3>
+        <p id="successMessage">Thank you! Your enquiry has been received. Our team will contact you shortly to arrange your gym tour.</p>
+        <button class="btn" id="closePopup">OK</button>
+    </div>
+
+    <script>
+        // Mobile Menu
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '80px';
+                navLinks.style.left = '0';
+                navLinks.style.width = '100%';
+                navLinks.style.background = 'white';
+                navLinks.style.padding = '20px';
+                navLinks.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
+            }
+        });
+
+        // Scroll to Top
+        const scrollTopBtn = document.querySelector('.scroll-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('active');
+            } else {
+                scrollTopBtn.classList.remove('active');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Popup Logic
+        const successPopup = document.getElementById('successPopup');
+        const popupOverlay = document.getElementById('popupOverlay');
+        const closePopupBtn = document.getElementById('closePopup');
+
+        function closePopup() {
+            successPopup.classList.remove('active');
+            popupOverlay.classList.remove('active');
+        }
+
+        closePopupBtn.addEventListener('click', closePopup);
+        popupOverlay.addEventListener('click', closePopup);
+
+        // Form Submission
+        const contactForm = document.getElementById('contactFormElement');
+        const scheduleTourBtn = document.getElementById('scheduleTour');
+        const successMessage = document.getElementById('successMessage');
+        let isSubmittingEnquiry = false;
+        let pendingEnquiryIdempotencyKey = null;
+
+        contactForm.addEventListener('input', () => {
+            if (!isSubmittingEnquiry) {
+                pendingEnquiryIdempotencyKey = null;
+            }
+        });
+
+        contactForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            if (isSubmittingEnquiry) return;
+
+            if (!contactForm.checkValidity()) {
+                contactForm.reportValidity();
+                return;
+            }
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const membershipType = document.getElementById('membershipType').value;
+            const message = document.getElementById('message').value.trim();
+            const phoneDigits = phone.replace(/\D/g, '');
+
+            if (!name) {
+                alert('Please enter your name.');
+                document.getElementById('name').focus();
+                return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                alert('Please enter a valid email address.');
+                document.getElementById('email').focus();
+                return;
+            }
+            if (!/^\+?[0-9\s().-]+$/.test(phone) || phoneDigits.length < 7 || phoneDigits.length > 15) {
+                alert('Please enter a valid phone number.');
+                document.getElementById('phone').focus();
+                return;
+            }
+
+            isSubmittingEnquiry = true;
+            scheduleTourBtn.disabled = true;
+            scheduleTourBtn.setAttribute('aria-busy', 'true');
+            scheduleTourBtn.textContent = 'Submitting...';
+            if (!pendingEnquiryIdempotencyKey) {
+                pendingEnquiryIdempotencyKey = typeof crypto !== 'undefined' && crypto.randomUUID
+                    ? crypto.randomUUID()
+                    : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+            }
+
+            try {
+                const response = await fetch('/api/leads', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Idempotency-Key': pendingEnquiryIdempotencyKey
+                    },
+                    body: JSON.stringify({ name, email, phone, membershipType, message })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || !data.ok) {
+                    alert(data.error || 'We could not submit your enquiry. Please try again.');
+                    return;
+                }
+
+                if (data.leadStored) {
+                    pendingEnquiryIdempotencyKey = null;
+                }
+                document.getElementById('contactFormElement').reset();
+                successMessage.textContent = 'Thank you! Your enquiry has been received. Our team will contact you shortly to arrange your gym tour.';
+                successPopup.classList.add('active');
+                popupOverlay.classList.add('active');
+            } catch (error) {
+                console.error('Enquiry submission failed:', error);
+                alert('We could not confirm your enquiry because the server could not be reached. Please try again.');
+            } finally {
+                isSubmittingEnquiry = false;
+                scheduleTourBtn.disabled = false;
+                scheduleTourBtn.removeAttribute('aria-busy');
+                scheduleTourBtn.textContent = 'Schedule Tour';
+            }
+        });
+
+        // Fix for all buttons inside service and facility carousels
+        document.querySelectorAll('.service-content .btn, .facility-content .btn, .membership-button .btn').forEach(btn => {
+            btn.style.pointerEvents = 'auto';
+            btn.style.cursor = 'pointer';
+        });
+
+        // Carousel Class
+        class Carousel {
+            constructor(trackId, dotClass, prevBtnId, nextBtnId, touchAreaId, autoPlay = true, interval = 5000, isMembership = false) {
+                this.track = document.getElementById(trackId);
+                this.slides = this.track.querySelectorAll('.carousel-slide, .service-slide, .facility-slide, .membership-slide');
+                this.dots = document.querySelectorAll(`.${dotClass}`);
+                this.prevBtn = document.getElementById(prevBtnId);
+                this.nextBtn = document.getElementById(nextBtnId);
+                this.touchArea = document.getElementById(touchAreaId);
+                this.isMembership = isMembership;
+
+                this.currentIndex = 0;
+                this.slideCount = this.slides.length;
+                this.isAnimating = false;
+                this.autoPlay = autoPlay;
+                this.interval = interval;
+                this.intervalId = null;
+                this.startX = 0;
+                this.endX = 0;
+                this.swipeThreshold = 50;
+                this.slidesPerView = this.calculateSlidesPerView();
+
+                this.init();
+                this.updateSlidesPerView();
+
+                window.addEventListener('resize', () => {
+                    this.slidesPerView = this.calculateSlidesPerView();
+                    this.updateSlidesPerView();
+                    this.updatePosition();
+                });
+            }
+
+            calculateSlidesPerView() {
+                if (this.isMembership) {
+                    if (window.innerWidth <= 768) return 1;
+                    if (window.innerWidth <= 1200) return 2;
+                    return 3;
+                }
+                return 1;
+            }
+
+            updateSlidesPerView() {
+                if (this.isMembership) {
+                    const slideWidth = 100 / this.slidesPerView;
+                    this.slides.forEach(slide => {
+                        slide.style.minWidth = `${slideWidth}%`;
+                    });
+                }
+            }
+
+            init() {
+                this.updatePosition();
+
+                this.prevBtn.addEventListener('click', () => this.prevSlide());
+                this.nextBtn.addEventListener('click', () => this.nextSlide());
+
+                this.dots.forEach((dot, index) => {
+                    dot.addEventListener('click', () => this.goToSlide(index));
+                });
+
+                if (this.touchArea) {
+                    this.touchArea.addEventListener('touchstart', (e) => this.handleTouchStart(e));
+                    this.touchArea.addEventListener('touchmove', (e) => this.handleTouchMove(e));
+                    this.touchArea.addEventListener('touchend', () => this.handleTouchEnd());
+
+                    this.touchArea.addEventListener('mousedown', (e) => this.handleMouseDown(e));
+                    this.touchArea.addEventListener('mousemove', (e) => this.handleMouseMove(e));
+                    this.touchArea.addEventListener('mouseup', () => this.handleMouseUp());
+                    this.touchArea.addEventListener('mouseleave', () => this.handleMouseLeave());
+                }
+
+                if (this.autoPlay) {
+                    this.startAutoPlay();
+                }
+            }
+
+            updatePosition() {
+                let translateX;
+                if (this.isMembership) {
+                    translateX = -(this.currentIndex * (100 / this.slidesPerView));
+                } else {
+                    translateX = -(this.currentIndex * 100);
+                }
+
+                this.track.style.transform = `translateX(${translateX}%)`;
+
+                this.dots.forEach(dot => dot.classList.remove('active'));
+                if (this.dots[this.currentIndex]) {
+                    this.dots[this.currentIndex].classList.add('active');
+                }
+            }
+
+            nextSlide() {
+                if (this.isAnimating) return;
+                this.isAnimating = true;
+
+                if (this.isMembership) {
+                    this.currentIndex = Math.min(this.currentIndex + 1, this.slideCount - this.slidesPerView);
+                } else {
+                    this.currentIndex = (this.currentIndex + 1) % this.slideCount;
+                }
+
+                this.updatePosition();
+
+                setTimeout(() => {
+                    this.isAnimating = false;
+                }, 800);
+            }
+
+            prevSlide() {
+                if (this.isAnimating) return;
+                this.isAnimating = true;
+
+                if (this.isMembership) {
+                    this.currentIndex = Math.max(this.currentIndex - 1, 0);
+                } else {
+                    this.currentIndex = (this.currentIndex - 1 + this.slideCount) % this.slideCount;
+                }
+
+                this.updatePosition();
+
+                setTimeout(() => {
+                    this.isAnimating = false;
+                }, 800);
+            }
+
+            goToSlide(index) {
+                if (this.isAnimating || index === this.currentIndex) return;
+                this.isAnimating = true;
+
+                if (this.isMembership) {
+                    this.currentIndex = Math.min(index, this.slideCount - this.slidesPerView);
+                } else {
+                    this.currentIndex = index;
+                }
+
+                this.updatePosition();
+
+                setTimeout(() => {
+                    this.isAnimating = false;
+                }, 800);
+            }
+
+            handleTouchStart(e) {
+                this.startX = e.touches[0].clientX;
+                this.stopAutoPlay();
+            }
+
+            handleTouchMove(e) {
+                if (!this.startX) return;
+                this.endX = e.touches[0].clientX;
+            }
+
+            handleTouchEnd() {
+                if (!this.startX || !this.endX) return;
+                const diff = this.startX - this.endX;
+
+                if (Math.abs(diff) > this.swipeThreshold) {
+                    if (diff > 0) {
+                        this.nextSlide();
+                    } else {
+                        this.prevSlide();
+                    }
+                }
+
+                this.startX = 0;
+                this.endX = 0;
+                this.startAutoPlay();
+            }
+
+            handleMouseDown(e) {
+                this.startX = e.clientX;
+                this.stopAutoPlay();
+            }
+
+            handleMouseMove(e) {
+                if (!this.startX) return;
+                this.endX = e.clientX;
+            }
+
+            handleMouseUp() {
+                if (!this.startX || !this.endX) return;
+                const diff = this.startX - this.endX;
+
+                if (Math.abs(diff) > this.swipeThreshold) {
+                    if (diff > 0) {
+                        this.nextSlide();
+                    } else {
+                        this.prevSlide();
+                    }
+                }
+
+                this.startX = 0;
+                this.endX = 0;
+                this.startAutoPlay();
+            }
+
+            handleMouseLeave() {
+                this.startX = 0;
+                this.endX = 0;
+                this.startAutoPlay();
+            }
+
+            startAutoPlay() {
+                if (!this.autoPlay) return;
+                if (this.intervalId) clearInterval(this.intervalId);
+                this.intervalId = setInterval(() => {
+                    this.nextSlide();
+                }, this.interval);
+            }
+
+            stopAutoPlay() {
+                if (this.intervalId) {
+                    clearInterval(this.intervalId);
+                    this.intervalId = null;
+                }
+            }
+        }
+
+        // Initialize carousels
+        document.addEventListener('DOMContentLoaded', () => {
+            // Hero Carousel
+            const heroCarousel = new Carousel('heroTrack', 'carousel-dot', 'heroPrev', 'heroNext', 'heroTouchArea', true, 5000);
+
+            // Services Carousel
+            const servicesCarousel = new Carousel('servicesTrack', 'services-dot', 'servicesPrev', 'servicesNext', 'servicesTouchArea', true, 6000);
+
+            // Facilities Carousel
+            const facilitiesCarousel = new Carousel('facilitiesTrack', 'facilities-dot', 'facilitiesPrev', 'facilitiesNext', 'facilitiesTouchArea', true, 7000);
+
+            // Membership Carousel
+            const membershipCarousel = new Carousel('membershipTrack', 'membership-dot', 'membershipPrev', 'membershipNext', 'membershipTouchArea', true, 8000, true);
+
+            // Pause auto-play when hovering over membership cards
+            const membershipCards = document.querySelectorAll('.membership-card');
+            membershipCards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    membershipCarousel.stopAutoPlay();
+                });
+                card.addEventListener('mouseleave', () => {
+                    membershipCarousel.startAutoPlay();
+                });
+            });
+        });
+
+        // Newsletter form
+        document.querySelector('.newsletter-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const button = this.querySelector('button');
+            const originalText = button.innerHTML;
+
+            button.innerHTML = '<i class="fas fa-check"></i>';
+            button.style.background = '#2c5530';
+
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.style.background = '';
+                this.reset();
+            }, 3000);
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if (this.getAttribute('href') === '#') return;
+
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
